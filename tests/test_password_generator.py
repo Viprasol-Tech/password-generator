@@ -202,6 +202,45 @@ class TestGenerateBatchFunction:
         assert len(passwords) == 8
         assert all(len(p) == 20 for p in passwords)
 
+    def test_generate_batch_exclude_ambiguous(self):
+        """Test generate_batch honors exclude_ambiguous (digits only: no 0/1)."""
+        passwords = generate_batch(
+            count=5,
+            length=40,
+            uppercase=False,
+            lowercase=False,
+            special=False,
+            exclude_ambiguous=True,
+        )
+        assert all(c not in "0O1lLiI" for p in passwords for c in p)
+
+
+class TestCLI:
+    """Test the command-line entry point."""
+
+    def test_cli_exclude_ambiguous_flag(self, capsys, monkeypatch):
+        """CLI --exclude-ambiguous must drop ambiguous chars (digits only: no 0/1)."""
+        from password_generator.core import main
+
+        monkeypatch.setattr(
+            "sys.argv",
+            [
+                "password-generator",
+                "--exclude-ambiguous",
+                "--no-uppercase",
+                "--no-lowercase",
+                "--no-special",
+                "-l",
+                "60",
+                "-c",
+                "2",
+            ],
+        )
+        main()
+        out = capsys.readouterr().out
+        assert out.strip()
+        assert "0" not in out and "1" not in out
+
 
 class TestProcessFunction:
     """Test process() compatibility function."""

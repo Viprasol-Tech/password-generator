@@ -161,6 +161,7 @@ def generate_batch(
     lowercase: bool = True,
     digits: bool = True,
     special: bool = True,
+    exclude_ambiguous: bool = False,
 ) -> list:
     """
     Generate multiple passwords.
@@ -172,6 +173,7 @@ def generate_batch(
         lowercase: Include lowercase letters
         digits: Include digits
         special: Include special characters
+        exclude_ambiguous: Exclude ambiguous characters
 
     Returns:
         List of secure random passwords
@@ -187,6 +189,7 @@ def generate_batch(
         use_lowercase=lowercase,
         use_digits=digits,
         use_special=special,
+        exclude_ambiguous=exclude_ambiguous,
     )
     return gen.generate_batch(count)
 
@@ -282,6 +285,7 @@ Examples:
             lowercase=not args.no_lowercase,
             digits=not args.no_digits,
             special=not args.no_special,
+            exclude_ambiguous=args.exclude_ambiguous,
         )
 
         for pwd in passwords:
