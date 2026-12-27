@@ -3,6 +3,7 @@ Comprehensive tests for password-generator.
 """
 
 import re
+from pathlib import Path
 
 import pytest
 
@@ -290,3 +291,14 @@ class TestSecurityProperties:
         has_special = any(c in "!@#$%^&*()_+-=[]{}|;:,.<>?" for c in pwd)
 
         assert has_upper and has_lower and has_digit and has_special
+
+
+class TestPackaging:
+    """Test packaging metadata."""
+
+    def test_documented_command_is_installed(self):
+        """Test that the README's `password-generator` command is declared."""
+        tomllib = pytest.importorskip("tomllib")  # stdlib from Python 3.11
+        pyproject = Path(__file__).resolve().parents[1] / "pyproject.toml"
+        scripts = tomllib.loads(pyproject.read_text(encoding="utf-8"))["project"]["scripts"]
+        assert scripts["password-generator"] == "password_generator.core:main"

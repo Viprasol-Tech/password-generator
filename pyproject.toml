@@ -36,6 +36,7 @@ dev = [
 ]
 
 [project.scripts]
+password-generator = "password_generator.core:main"
 password_generator = "password_generator.core:main"
 
 [project.urls]
